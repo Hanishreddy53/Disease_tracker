@@ -1,0 +1,166 @@
+<!-- app_client/views/dashboard.html -->
+<div ng-controller="diseaseCasesCtrl">
+  <h1 class="mb-4">Disease Tracker Dashboard</h1>
+
+  <!-- Statistics Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-white bg-info">
+        <div class="card-body">
+          <h5 class="card-title">Total Cases</h5>
+          <h2>{{stats.totalCases || 0}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning">
+        <div class="card-body">
+          <h5 class="card-title">Active Cases</h5>
+          <h2>{{stats.activeCases || 0}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-success">
+        <div class="card-body">
+          <h5 class="card-title">Recovered</h5>
+          <h2>{{stats.recoveredCases || 0}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-danger">
+        <div class="card-body">
+          <h5 class="card-title">Fatal Cases</h5>
+          <h2>{{stats.fatalCases || 0}}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disease Aggregation -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Cases by Disease (Aggregation Pipeline)</h3>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Disease Name</th>
+              <th>Total Cases</th>
+              <th>Active</th>
+              <th>Recovered</th>
+              <th>Fatal</th>
+              <th>Critical</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="disease in diseaseAggregation">
+              <td><strong>{{disease.diseaseName}}</strong></td>
+              <td>{{disease.totalCases}}</td>
+              <td><span class="badge bg-warning">{{disease.activeCases}}</span></td>
+              <td><span class="badge bg-success">{{disease.recoveredCases}}</span></td>
+              <td><span class="badge bg-danger">{{disease.fatalCases}}</span></td>
+              <td><span class="badge bg-dark">{{disease.criticalCases}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div ng-if="diseaseAggregation.length === 0" class="text-center text-muted py-3">
+          No data available
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trends -->
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white">
+      <h3 class="mb-0">Recent Trends (Last 30 Days)</h3>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <button class="btn btn-sm btn-outline-primary" ng-click="loadTrends(7)">7 Days</button>
+        <button class="btn btn-sm btn-outline-primary" ng-click="loadTrends(30)">30 Days</button>
+        <button class="btn btn-sm btn-outline-primary" ng-click="loadTrends(90)">90 Days</button>
+      </div>
+      <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+        <table class="table table-sm">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Disease</th>
+              <th>Cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="trend in trends">
+              <td>{{trend.date}}</td>
+              <td>{{trend.disease}}</td>
+              <td><span class="badge bg-primary">{{trend.count}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div ng-if="trends.length === 0" class="text-center text-muted py-3">
+          No trend data available
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Geospatial Search -->
+  <div class="card mb-4">
+    <div class="card-header bg-success text-white">
+      <h3 class="mb-0">Find Nearby Cases (Geospatial Query)</h3>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4">
+          <label class="form-label">Longitude</label>
+          <input type="number" step="0.000001" ng-model="searchLocation.lng" class="form-control" placeholder="e.g., -73.935242">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Latitude</label>
+          <input type="number" step="0.000001" ng-model="searchLocation.lat" class="form-control" placeholder="e.g., 40.730610">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Max Distance (meters)</label>
+          <input type="number" ng-model="searchLocation.maxDistance" class="form-control" placeholder="5000">
+        </div>
+      </div>
+      <button class="btn btn-success mt-3" ng-click="findNearbyCases()">Search Nearby Cases</button>
+      
+      <div ng-if="nearbyCases.length > 0" class="mt-3">
+        <h5>Found {{nearbyCases.length}} nearby cases:</h5>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered">
+            <thead>
+              <tr>
+                <th>Disease</th>
+                <th>Patient</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="case in nearbyCases">
+                <td>{{case.diseaseName}}</td>
+                <td>{{case.patientName}}</td>
+                <td>{{case.address}}</td>
+                <td><span class="badge" ng-class="{'bg-warning': case.status === 'Active', 'bg-success': case.status === 'Recovered', 'bg-danger': case.status === 'Fatal'}">{{case.status}}</span></td>
+                <td>{{case.reportedDate | date:'short'}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div ng-if="nearbyCases.length === 0 && searchLocation.searched" class="alert alert-info mt-3">
+        No cases found in the specified area.
+      </div>
+    </div>
+  </div>
+
+  <div class="text-danger" ng-if="message">{{message}}</div>
+</div>

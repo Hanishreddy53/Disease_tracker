@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html ng-app="diseaseTrackerApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Disease Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary" ng-controller="authCtrl">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#!/">🏥 Disease Tracker</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item" ng-if="authService.isAuthenticated()">
+            <a class="nav-link" href="#!/dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item" ng-if="authService.isAuthenticated()">
+            <a class="nav-link" href="#!/cases">Cases</a>
+          </li>
+          <li class="nav-item" ng-if="authService.isAuthenticated()">
+            <a class="nav-link" href="#!/add-case">Add Case</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item" ng-if="!authService.isAuthenticated()">
+            <a class="nav-link" href="#!/signin">Sign In</a>
+          </li>
+          <li class="nav-item" ng-if="!authService.isAuthenticated()">
+            <a class="nav-link" href="#!/register">Register</a>
+          </li>
+          <li class="nav-item" ng-if="authService.isAuthenticated()">
+            <span class="nav-link">Welcome, {{authService.getCurrentUser().name}}</span>
+          </li>
+          <li class="nav-item" ng-if="authService.isAuthenticated()">
+            <a class="nav-link" href="#" ng-click="logout()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container mt-4">
+    <div ng-view></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Application -->
+  <script src="app.js"></script>
+  
+  <!-- Services -->
+  <script src="services/authService.js"></script>
+  <script src="services/diseaseCasesService.js"></script>
+  
+  <!-- Controllers -->
+  <script src="controllers/authCtrl.js"></script>
+  <script src="controllers/diseaseCasesCtrl.js"></script>
+  <script src="controllers/caseFormCtrl.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!-- app_client/views/cases-list.html -->
+<div ng-controller="diseaseCasesCtrl">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Disease Cases</h1>
+    <a href="#!/add-case" ng-if="authService.isAuthenticated()" class="btn btn-success">+ Add New Case</a>
+  </div>
+
+  <!-- Filters -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4">
+          <label class="form-label">Filter by Disease</label>
+          <input type="text" ng-model="filterDisease" class="form-control" placeholder="Enter disease name">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Filter by Status</label>
+          <select ng-model="filterStatus" class="form-control">
+            <option value="">All</option>
+            <option value="Active">Active</option>
+            <option value="Recovered">Recovered</option>
+            <option value="Fatal">Fatal</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Filter by Severity</label>
+          <select ng-model="filterSeverity" class="form-control">
+            <option value="">All</option>
+            <option value="Mild">Mild</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Severe">Severe</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cases Table -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Disease</th>
+          <th>Patient</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Address</th>
+          <th>Reported Date</th>
+          <th ng-if="authService.isAuthenticated()">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="case in filteredCases = (cases | filter:{diseaseName: filterDisease, status: filterStatus, severity: filterSeverity})">
+          <td><strong>{{case.diseaseName}}</strong></td>
+          <td>{{case.patientName}}</td>
+          <td>{{case.age}}</td>
+          <td>{{case.gender}}</td>
+          <td>
+            <span class="badge" ng-class="{
+              'bg-success': case.severity === 'Mild',
+              'bg-info': case.severity === 'Moderate',
+              'bg-warning': case.severity === 'Severe',
+              'bg-danger': case.severity === 'Critical'
+            }">{{case.severity}}</span>
+          </td>
+          <td>
+            <span class="badge" ng-class="{
+              'bg-warning': case.status === 'Active',
+              'bg-success': case.status === 'Recovered',
+              'bg-danger': case.status === 'Fatal'
+            }">{{case.status}}</span>
+          </td>
+          <td>{{case.address}}</td>
+          <td>{{case.reportedDate | date:'short'}}</td>
+          <td ng-if="authService.isAuthenticated()">
+            <a href="#!/edit-case/{{case._id}}" class="btn btn-sm btn-primary">Edit</a>
+            <button ng-click="deleteCase(case._id)" class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <!-- No data message -->
+    <div ng-if="cases.length === 0" class="alert alert-info text-center">
+      <i class="bi bi-info-circle"></i> No cases found in the database. 
+      <a href="#!/add-case" ng-if="authService.isAuthenticated()">Add the first case</a>
+      <span ng-if="!authService.isAuthenticated()">Please <a href="#!/signin">sign in</a> to add cases.</span>
+    </div>
+    
+    <!-- No matches for filters -->
+    <div ng-if="cases.length > 0 && filteredCases.length === 0" class="alert alert-warning text-center">
+      <i class="bi bi-exclamation-triangle"></i> 
+      <strong>No patients found matching your filters.</strong>
+      <br><br>
+      <span ng-if="filterDisease">Disease: <strong>{{filterDisease}}</strong></span>
+      <span ng-if="filterStatus"> | Status: <strong>{{filterStatus}}</strong></span>
+      <span ng-if="filterSeverity"> | Severity: <strong>{{filterSeverity}}</strong></span>
+      <br><br>
+      <button class="btn btn-sm btn-secondary" ng-click="filterDisease=''; filterStatus=''; filterSeverity='';">Clear All Filters</button>
+    </div>
+  </div>
+
+  <div class="text-danger mt-3" ng-if="message">{{message}}</div>
+</div>

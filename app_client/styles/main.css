@@ -1,0 +1,126 @@
+/* app_client/styles/main.css */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+/* Navbar links - increased size */
+.navbar-nav .nav-link {
+  font-size: 1.25rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+}
+
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card-header {
+  border-radius: 8px 8px 0 0 !important;
+  font-weight: 600;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.btn {
+  border-radius: 5px;
+}
+
+.badge {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+
+h1, h2, h3 {
+  color: #333;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+/* Dashboard cards */
+.bg-info .card-body h2,
+.bg-warning .card-body h2,
+.bg-success .card-body h2,
+.bg-danger .card-body h2 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.bg-info .card-body h5,
+.bg-warning .card-body h5,
+.bg-success .card-body h5,
+.bg-danger .card-body h5 {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+/* Form styles */
+.form-label {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Table responsiveness */
+.table-responsive {
+  border-radius: 8px;
+}
+
+/* Alert styles */
+.alert {
+  border-radius: 8px;
+}
+
+/* Navigation active state */
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+/* Utility classes */
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.shadow {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Loading state */
+.loading {
+  text-align: center;
+  padding: 50px;
+  color: #6c757d;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .card-body h2 {
+    font-size: 2rem;
+  }
+  
+  .table {
+    font-size: 0.85rem;
+  }
+  
+  .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}

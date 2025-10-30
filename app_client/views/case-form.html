@@ -1,0 +1,114 @@
+<!-- app_client/views/case-form.html -->
+<div ng-controller="caseFormCtrl">
+  <h1 class="mb-4">{{isEdit ? 'Edit Case' : 'Add New Case'}}</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <form ng-submit="submitCase()">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="diseaseName" class="form-label">Disease Name *</label>
+              <input type="text" id="diseaseName" ng-model="caseData.diseaseName" required class="form-control" placeholder="e.g., COVID-19, Influenza">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="patientName" class="form-label">Patient Name *</label>
+              <input type="text" id="patientName" ng-model="caseData.patientName" required class="form-control" placeholder="Enter patient name">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4">
+            <div class="mb-3">
+              <label for="age" class="form-label">Age *</label>
+              <input type="number" id="age" ng-model="caseData.age" required class="form-control" min="0" max="150">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              <label for="gender" class="form-label">Gender *</label>
+              <select id="gender" ng-model="caseData.gender" required class="form-control">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              <label for="severity" class="form-label">Severity</label>
+              <select id="severity" ng-model="caseData.severity" class="form-control">
+                <option value="Mild">Mild</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Severe">Severe</option>
+                <option value="Critical">Critical</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="status" class="form-label">Status</label>
+              <select id="status" ng-model="caseData.status" class="form-control">
+                <option value="Active">Active</option>
+                <option value="Recovered">Recovered</option>
+                <option value="Fatal">Fatal</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="reportedDate" class="form-label">Reported Date</label>
+              <input type="date" id="reportedDate" ng-model="caseData.reportedDate" class="form-control">
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="address" class="form-label">Address *</label>
+          <input type="text" id="address" ng-model="caseData.address" required class="form-control" placeholder="Enter full address">
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="longitude" class="form-label">Longitude * (Geospatial)</label>
+              <input type="number" step="0.000001" id="longitude" ng-model="caseData.lng" required class="form-control" placeholder="e.g., -73.935242">
+              <small class="form-text text-muted">Use <a href="https://www.latlong.net/" target="_blank">latlong.net</a> to find coordinates</small>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="latitude" class="form-label">Latitude * (Geospatial)</label>
+              <input type="number" step="0.000001" id="latitude" ng-model="caseData.lat" required class="form-control" placeholder="e.g., 40.730610">
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="symptoms" class="form-label">Symptoms (comma-separated)</label>
+          <input type="text" id="symptoms" ng-model="symptomsText" class="form-control" placeholder="e.g., fever, cough, headache">
+          <small class="form-text text-muted">Enter symptoms separated by commas</small>
+        </div>
+
+        <div class="mb-3">
+          <label for="notes" class="form-label">Notes</label>
+          <textarea id="notes" ng-model="caseData.notes" class="form-control" rows="3" placeholder="Additional notes..."></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary">{{isEdit ? 'Update Case' : 'Submit Case'}}</button>
+          <a href="#!/cases" class="btn btn-secondary">Cancel</a>
+        </div>
+
+        <div class="text-danger mt-3" ng-if="message">{{message}}</div>
+      </form>
+    </div>
+  </div>
+</div>
